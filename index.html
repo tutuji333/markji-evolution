@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墨墨记忆卡 · 产品演进全景看板（2025.09 — 2026.11）</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f9fafb;
+      --surface-hover: #f3f4f6;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+
+      --c-memory: #4f46e5;
+      --c-memory-bg: #eef2ff;
+      --c-content: #059669;
+      --c-content-bg: #ecfdf5;
+      --c-exp: #0284c7;
+      --c-exp-bg: #f0f9ff;
+      --c-biz: #d97706;
+      --c-biz-bg: #fffbeb;
+      --c-ops: #e11d48;
+      --c-ops-bg: #fff1f2;
+      --c-ai: #7c3aed;
+      --c-ai-bg: #f5f3ff;
+      --c-other: #64748b;
+      --c-other-bg: #f8fafc;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1117;
+      --surface: #161922;
+      --surface-2: #1c202c;
+      --surface-hover: #232838;
+      --border: #272c3c;
+      --border-strong: #374151;
+      --text: #f3f4f6;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+      --accent: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+
+      --c-memory: #818cf8;
+      --c-memory-bg: rgba(99, 102, 241, 0.16);
+      --c-content: #34d399;
+      --c-content-bg: rgba(16, 185, 129, 0.15);
+      --c-exp: #38bdf8;
+      --c-exp-bg: rgba(14, 165, 233, 0.15);
+      --c-biz: #fbbf24;
+      --c-biz-bg: rgba(245, 158, 11, 0.15);
+      --c-ops: #fb7185;
+      --c-ops-bg: rgba(244, 63, 94, 0.15);
+      --c-ai: #a78bfa;
+      --c-ai-bg: rgba(139, 92, 246, 0.16);
+      --c-other: #94a3b8;
+      --c-other-bg: rgba(148, 163, 184, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title .period-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 750;
+      margin-top: 4px;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 300px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 7px 12px 7px 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .month-select {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .month-select:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .chip.active {
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .toggle-pill button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .toggle-pill button.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .milestone-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      margin-left: auto;
+    }
+
+    .milestone-check input {
+      accent-color: var(--accent);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    /* Section Visibility */
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* Matrix View */
+    .matrix-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .matrix-toolbar {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface-2);
+    }
+
+    .matrix-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .matrix-scroll {
+      overflow-x: auto;
+      max-height: 74vh;
+      overflow-y: auto;
+    }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+    }
+
+    table.matrix.mode-quarter th.col-time { width: 220px; min-width: 210px; }
+    table.matrix.mode-month th.col-time { width: 176px; min-width: 168px; }
+
+    table.matrix th.col-cat {
+      width: 112px;
+      min-width: 112px;
+      position: sticky;
+      left: 0;
+      top: 0;
+      z-index: 25;
+      background: var(--surface-2);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    table.matrix thead th.col-time {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    table.matrix thead th.col-time:hover,
+    table.matrix thead th.col-time.col-hl {
+      background: var(--accent-soft);
+    }
+
+    .th-period {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .th-count {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .th-theme {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    table.matrix tbody th.row-cat {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 10px;
+      text-align: left;
+      vertical-align: top;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    table.matrix tbody th.row-cat:hover,
+    table.matrix tbody tr.row-hl th.row-cat {
+      background: var(--surface-hover);
+    }
+
+    .cat-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cat-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .cat-bar {
+      width: 4px;
+      height: 15px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .cat-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-left: 10px;
+    }
+
+    table.matrix tbody td {
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 8px;
+      vertical-align: top;
+      background: var(--surface);
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    table.matrix tbody tr.row-dim td,
+    table.matrix tbody tr.row-dim th.row-cat {
+      opacity: 0.35;
+    }
+
+    table.matrix tbody td.col-dim {
+      opacity: 0.35;
+    }
+
+    table.matrix tbody td.col-hl {
+      background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface));
+    }
+
+    .cell-empty {
+      height: 100%;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--border-strong);
+      font-size: 12px;
+    }
+
+    .cell-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .feat-card {
+      border-radius: 8px;
+      padding: 7px 9px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+      position: relative;
+    }
+
+    .feat-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--border-strong);
+    }
+
+    .feat-card.milestone {
+      border-left-width: 3px;
+    }
+
+    .feat-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .star-badge {
+      color: #f59e0b;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .feat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .feat-foot {
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .plat-tags {
+      display: inline-flex;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .plat-tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: color-mix(in srgb, var(--text) 7%, transparent);
+      color: var(--text-secondary);
+      line-height: 16px;
+    }
+
+    .month-tag {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Heatmap & Trends View */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-head h2 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .panel-head span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .heatmap-wrap {
+      overflow-x: auto;
+    }
+
+    table.heatmap {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 4px;
+      font-size: 12px;
+    }
+
+    table.heatmap th {
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 4px 2px;
+      font-size: 11px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.heatmap th.hm-row-label {
+      text-align: left;
+      padding-right: 8px;
+      color: var(--text);
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    table.heatmap td.hm-cell {
+      height: 34px;
+      min-width: 36px;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.heatmap td.hm-cell:hover {
+      transform: scale(1.08);
+      box-shadow: var(--shadow-md);
+      z-index: 2;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--accent);
+    }
+
+    .phase-q {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+    }
+
+    .phase-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 4px 0 6px;
+    }
+
+    .phase-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Swimlane / Tracks View */
+    .tracks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .track-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .track-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .track-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .track-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .track-head h3 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .track-summary {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .track-rail {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      row-gap: 10px;
+      overflow: visible;
+    }
+
+    .track-step {
+      display: flex;
+      align-items: stretch;
+      flex: 0 0 auto;
+    }
+
+    .track-node {
+      width: 212px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .track-node:hover {
+      border-color: var(--cat-color, var(--accent));
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .track-node-month {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .track-step-num {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--cat-bg, var(--accent-soft));
+      color: var(--cat-color, var(--accent));
+      margin-right: 5px;
+    }
+
+    .track-node-title {
+      font-size: 12.5px;
+      font-weight: 650;
+      margin-top: 5px;
+      color: var(--text);
+      line-height: 1.38;
+    }
+
+    .track-node-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .track-arrow {
+      width: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--border-strong);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .track-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .q-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-row {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .q-row:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .q-row-label {
+      padding-top: 2px;
+    }
+
+    .q-row-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 0;
+    }
+
+    .q-row-range {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-row-summary {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 720px) {
+      .q-row { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    /* List View */
+    .list-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .group-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .group-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .group-box-head h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .list-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.12s;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .list-item:last-child { border-bottom: none; }
+    .list-item:hover { background: var(--surface-hover); }
+
+    .list-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .list-item-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .list-item-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 80;
+      display: none;
+      backdrop-filter: blur(2px);
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(440px, 92vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      z-index: 90;
+      transform: translateX(100%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-close {
+      border: none;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .drawer-close:hover { background: var(--surface-hover); color: var(--text); }
+
+    .drawer-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .drawer-section-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .drawer-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      background: var(--surface-2);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .ver-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ver-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Drawer Vertical Evolution Timeline */
+    .tl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .tl-progress {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--cat-bg, var(--accent-soft));
+      color: var(--cat-color, var(--accent));
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tl-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding-left: 22px;
+    }
+
+    .tl-item {
+      position: relative;
+      padding: 0 0 12px 0;
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 0;
+    }
+
+    /* Vertical connecting line */
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -15px;
+      top: 15px;
+      bottom: -5px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .tl-item.is-past::before {
+      background: var(--cat-color, var(--accent));
+      opacity: 0.55;
+    }
+
+    .tl-item:last-child::before {
+      display: none;
+    }
+
+    /* Timeline node dot */
+    .tl-dot {
+      position: absolute;
+      left: -20px;
+      top: 10px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      z-index: 2;
+      transition: transform 0.15s ease;
+    }
+
+    .tl-item.is-past .tl-dot {
+      background: var(--cat-color, var(--accent));
+      border-color: var(--cat-color, var(--accent));
+    }
+
+    .tl-item.is-current .tl-dot {
+      width: 14px;
+      height: 14px;
+      left: -21px;
+      top: 9px;
+      background: var(--cat-color, var(--accent));
+      border: 2.5px solid var(--surface);
+      box-shadow: 0 0 0 2.5px var(--cat-color, var(--accent));
+    }
+
+    .tl-card {
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tl-item:not(.is-current) .tl-card:hover {
+      border-color: var(--cat-color, var(--accent));
+      background: var(--surface);
+    }
+
+    .tl-item.is-current .tl-card {
+      background: color-mix(in srgb, var(--cat-bg, var(--accent-soft)) 65%, var(--surface));
+      border-color: color-mix(in srgb, var(--cat-color, var(--accent)) 45%, transparent);
+      cursor: default;
+    }
+
+    .tl-item.is-future .tl-card {
+      opacity: 0.82;
+    }
+
+    .tl-item.is-future .tl-card:hover {
+      opacity: 1;
+    }
+
+    .tl-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 3px;
+    }
+
+    .tl-cur-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 0 6px;
+      border-radius: 99px;
+      background: var(--cat-color, var(--accent));
+      color: #fff;
+      line-height: 16px;
+    }
+
+    .tl-title {
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--text);
+      line-height: 1.38;
+    }
+
+    .tl-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Platform split bars */
+    .plat-bar-row {
+      margin-bottom: 12px;
+    }
+    .plat-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .plat-bar-track {
+      height: 10px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      overflow: hidden;
+      display: flex;
+    }
+    .plat-bar-fill {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .analytics-grid { grid-template-columns: 1fr; }
+      .phase-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px; }
+      .container { padding: 14px 14px 48px; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .phase-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">墨</div>
+        <div class="brand-title">
+          <h1>墨墨记忆卡 · 演进全景看板 <span class="period-badge">2025.09 — 2026.11</span></h1>
+          <p>横向看 7 大业务模块布局 · 纵向看 15 个月战略节奏演进</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn" id="btnResetFilters" style="display:none;">↺ 重置筛选</button>
+        <button class="btn" id="btnCopySummary" title="按「类别：关键词」格式复制当前筛选结果">复制极简清单</button>
+        <button class="btn" id="btnTheme" title="切换日间/夜间模式">🌙 夜间</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Strip -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- Global Filter Bar -->
+    <section class="filter-bar">
+      <select id="monthSelect" class="month-select" aria-label="按月份筛选"></select>
+
+      <div class="filter-divider"></div>
+
+      <div class="filter-group" id="catFilters"></div>
+
+      <div class="filter-divider"></div>
+
+      <div class="filter-group" id="platFilters"></div>
+
+      <label class="milestone-check">
+        <input type="checkbox" id="onlyNew" />
+        <span>仅看新增功能</span>
+      </label>
+    </section>
+
+    <!-- Heatmap Matrix (click cell to filter swimlanes below) -->
+    <section class="panel-card" style="margin-bottom:18px;padding:16px 20px;">
+      <div class="panel-head" style="margin-bottom:10px;">
+        <h2>月度 × 模块投入热力矩阵</h2>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span>点击任意格子可联动筛选下方泳道，再次点击取消</span>
+          <button class="btn" id="btnToggleHeatmap" style="padding:3px 10px;font-size:12px;">收起</button>
+        </div>
+      </div>
+      <div class="heatmap-wrap" id="heatmapWrap"></div>
+    </section>
+
+    <!-- Big Category Evolution Swimlanes (by Feature Topics) -->
+    <section id="view-tracks">
+      <div class="tracks-list" id="tracksList"></div>
+    </section>
+  </main>
+
+  <!-- Detail Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div>
+        <div id="drawerBadges" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;"></div>
+        <h2 id="drawerTitle" style="font-size:18px;font-weight:750;line-height:1.3;"></h2>
+        <div id="drawerSub" style="font-size:13px;color:var(--text-muted);margin-top:3px;"></div>
+      </div>
+      <button class="drawer-close" id="drawerClose">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. Metadata & Taxonomy
+    // =========================================================================
+    const CATEGORIES = [
+      { id: '记忆', colorVar: '--c-memory', bgVar: '--c-memory-bg', desc: '学习相关：复习调度、算法与学习数据' },
+      { id: '内容', colorVar: '--c-content', bgVar: '--c-content-bg', desc: '内容相关：制卡语法、牌组/作者与治理' },
+      { id: '体验', colorVar: '--c-exp', bgVar: '--c-exp-bg', desc: '体验相关：手写、外设、签到与交互排版' },
+      { id: '商业', colorVar: '--c-biz', bgVar: '--c-biz-bg', desc: '变现相关：专业版、充电计划与激励' },
+      { id: '运营', colorVar: '--c-ops', bgVar: '--c-ops-bg', desc: '活动与客服相关：福利活动、反馈与社区' },
+      { id: 'AI', colorVar: '--c-ai', bgVar: '--c-ai-bg', desc: '开放 API 相关：API 与智能生态' },
+      { id: '其他', colorVar: '--c-other', bgVar: '--c-other-bg', desc: '底层基建、账号登录与实验功能' }
+    ];
+
+    const QUARTERS = [
+      { id: '25Q4', label: '25Q4（含9月）', range: '2025.09 — 12', theme: '4.0 重启 · 专业版上线 · 外设与记忆底座' },
+      { id: '26Q1', label: '26Q1', range: '2026.01 — 03', theme: '手写板落地 · 导出导入 · 批量管理与分享' },
+      { id: '26Q2', label: '26Q2', range: '2026.04 — 06', theme: '精细学习控制 · 创作者生态 · 开放 API' },
+      { id: '26Q3', label: '26Q3', range: '2026.07 — 09', theme: '公式深度制卡 · 算法升级 · 充电变现深化' },
+      { id: '26Q4', label: '26Q4（截至11月）', range: '2026.10 — 11', theme: '代码块/挖空样式 · 内容治理与消息闭环' }
+    ];
+
+    const MONTHS = [
+      '2025.09', '2025.10', '2025.11', '2025.12',
+      '2026.01', '2026.02', '2026.03', '2026.04',
+      '2026.05', '2026.06', '2026.07', '2026.08',
+      '2026.09', '2026.10', '2026.11'
+    ];
+
+    const PLATFORMS = ['Web', 'iOS', 'Android'];
+
+    const TRACKS = [
+      { id: 'schedule', title: '记忆调度与复习量主线：提前复习、暂停学习与独立配额', category: '记忆', summary: '覆盖交叉复习、提前复习、卡片/未选卡暂停、独立学习量与重新学习入口等全部学习调度能力。' },
+      { id: 'algo', title: '算法与学习数据主线：记忆历史、曲线、算法与成员数据', category: '记忆', summary: '串联卡片记忆历史、遗忘/难度曲线、记忆算法模块、学习时长统计与在学成员学习数据。' },
+      { id: 'practice', title: '练习与回顾模式主线：选卡方式、批量管理与历史回顾', category: '记忆', summary: '涵盖练习模式选卡/过滤熟知、卡片批量管理、日历历史回顾、牌组筛选与回顾进度。' },
+      { id: 'syntax', title: '专业制卡语法主线：外链、判断题、全场景公式、代码块与挖空样式', category: '内容', summary: '涵盖外部链接、判断题模板、无序列表缩进、行内/整条/部分公式、代码块与挖空内文本样式。' },
+      { id: 'media', title: '多媒体制卡主线：录音上传、拍照上传与图片信息', category: '内容', summary: '涵盖移动端录制上传音频、安卓拍照上传图片及图片 ID/尺寸/文件大小查看。' },
+      { id: 'governance', title: '内容治理与协作主线：更新详情、编辑历史、回收站、空间与权限', category: '内容', summary: '完整覆盖收藏更新/二次编辑恢复与批量撤回、卡片/牌组编辑历史、回收站、空间容量、验证问题与消息中心。' },
+      { id: 'creator', title: '创作者主页与内容传播主线：口令海报分享、作者主页、合集与搜索', category: '内容', summary: '围绕牌组与创作者内容本身，持续完善分享方式、作者社媒主页、牌组合集与公开牌组搜索。' },
+      { id: 'io', title: '内容导入导出主线：批量导入专业模式与 TXT / PDF / Excel 导出', category: '内容', summary: '打通文本批量导入定位与多格式导出能力，提升牌组内容资产的流转效率。' },
+      { id: 'handwriting', title: '手写板与外设体验主线：手柄键盘外设与复习手写板迭代', category: '体验', summary: '覆盖外设盲操、手写板上线、回顾/练习支持、高度与按钮自定义、长按清空及双指滑动长卡片。' },
+      { id: 'checkin', title: '签到与提醒体验主线：提前签到、微信提醒、签到头像与一键选卡', category: '体验', summary: '围绕日常打卡与召回体验，包含提前签到、微信学习提醒、墨墨签到头像与签到页一键选卡。' },
+      { id: 'review-ux', title: '复习交互与视觉体验主线：手势、字体、夜间模式与性能提速', category: '体验', summary: '涵盖右滑返回、长按熟知/复制/隐藏答案与导航栏、试卷字体、反馈按钮个性化、双端/网页夜间模式与切卡提速。' },
+      { id: 'monetization', title: '商业化变现主线：专业版、学习消耗/记忆币、充电计划与创作激励', category: '商业', summary: '完整涵盖专业版上线与 Web 扩展、字数上限、学习消耗与记忆币、支付优化、充电计划及创作激励。' },
+      { id: 'ops-act', title: '运营活动主线：福利活动、补签卡兑换与终身会员活动', category: '运营', summary: '记录客户端日志中涉及的运营福利与会员活动。' },
+      { id: 'ai', title: 'AI 与开放生态主线：开放 API', category: 'AI', summary: '通过开放 API 为外部脚本、笔记工具及 AI 自动化制卡工作流预留生态接口。' }
+    ];
+
+    // =========================================================================
+    // 2. Complete Feature Dataset (2025.09 — 2026.11，完整收录所有功能新增与优化，仅剔除纯 Bug 修复)
+    // =========================================================================
+    const FEATURES = [
+      // --- 2025.09 ---
+      { id: 'f-40-start', title: '墨墨记忆卡 4.0+ 开启新篇章', sub: '大版本升级与界面细节打磨', category: '其他', month: '2025.09', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.0.00', '安卓 4.0.01'], milestone: true, detail: '墨墨记忆卡正式开启 4.0+ 版本周期，对界面细节进行整体打磨。' },
+      { id: 'f-cross-review', title: '恢复“交叉复习”设置', sub: '多牌组交叉复习开关回归', category: '记忆', month: '2025.09', quarter: '25Q4', platforms: ['iOS'], versions: ['iOS 4.2.00'], milestone: false, track: 'schedule', detail: '恢复“交叉复习”设置，并同步优化统计页、选卡页、卡片详情与签到日历。' },
+      { id: 'f-font-size-restore', title: '恢复“字体大小”设置', sub: '卡片阅读字号调节回归', category: '体验', month: '2025.09', quarter: '25Q4', platforms: ['iOS'], versions: ['iOS 4.2.00'], milestone: false, track: 'review-ux', detail: '恢复卡片“字体大小”调节设置，改善不同屏幕尺寸下的阅读体验。' },
+      { id: 'f-sync-practice-opt', title: '优化练习模式与学习数据同步', sub: '基础学习链路稳定性提升', category: '体验', month: '2025.09', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.1.00', '安卓 4.1.00 (25.10)'], milestone: false, detail: '持续优化练习模式交互、学习数据同步及牌组/选卡页面体验。' },
+
+      // --- 2025.10 ---
+      { id: 'f-mem-history', title: '新增卡片记忆历史', sub: '已学卡片更多弹窗查看记忆轨迹', category: '记忆', month: '2025.10', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.3.00 (25.10)', '安卓 4.3.00 (25.12)'], milestone: true, track: 'algo', detail: '支持在已学卡片的更多弹窗中查看单张卡片的完整记忆历史。' },
+      { id: 'f-history-review', title: '新增历史回顾', sub: '点击日历往期头像进入往期回顾', category: '记忆', month: '2025.10', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.3.00 (25.10)', '安卓 4.3.00 (25.12)'], milestone: true, track: 'practice', detail: '支持点击签到日历中的往期头像进入对应日期的历史回顾页面。' },
+      { id: 'f-exp-features', title: '新增实验性功能体系', sub: '持续灰度投放前沿新特性', category: '其他', month: '2025.10', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.3.00 起', '安卓 4.3.00 起'], milestone: false, detail: '建立实验性功能入口，后续多个版本持续新增和迭代实验性特性。' },
+      { id: 'f-study-cost-opt', title: '优化学习消耗设置', sub: '学习额度消耗配置优化', category: '商业', month: '2025.10', quarter: '25Q4', platforms: ['iOS'], versions: ['iOS 4.3.01'], milestone: false, track: 'monetization', detail: '优化学习消耗相关设置，同时优化手势球与卡片发音体验。' },
+      { id: 'f-edit-toolbar-audio', title: '优化编辑卡片工具栏与卡片发音', sub: '制卡工具栏与朗读体验打磨', category: '体验', month: '2025.10', quarter: '25Q4', platforms: ['iOS'], versions: ['iOS 4.2.02 / 4.3.02'], milestone: false, track: 'review-ux', detail: '优化编辑卡片页面工具栏及卡片发音细节。' },
+
+      // --- 2025.11 ---
+      { id: 'f-pro-launch', title: '全新专业版上线', sub: '升级畅享学习消耗减免及高级功能', category: '商业', month: '2025.11', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.4.00 (25.11)', '安卓 4.4.00 (25.12)'], milestone: true, track: 'monetization', detail: '全新专业版正式上线，提供学习消耗减免及更多高级会员权益。' },
+      { id: 'f-card-copy', title: '支持卡片直接长按复制', sub: '卡片文本快捷复制', category: '体验', month: '2025.11', quarter: '25Q4', platforms: ['iOS'], versions: ['iOS 4.4.00'], milestone: false, track: 'review-ux', detail: '支持在卡片页面直接长按复制内容，方便查词或摘录。' },
+      { id: 'f-bgm-play', title: '支持使用时后台音乐同时播放', sub: '听歌背卡互不打断', category: '体验', month: '2025.11', quarter: '25Q4', platforms: ['iOS'], versions: ['iOS 4.4.00'], milestone: false, track: 'review-ux', detail: '允许使用墨墨记忆卡时保留后台音乐同时播放。' },
+      { id: 'f-lifetime-welfare', title: '福利活动升级：兑换补签卡 & 终身会员活动', sub: '福利兑换与终身会员运营活动', category: '运营', month: '2025.11', quarter: '25Q4', platforms: ['iOS'], versions: ['iOS 4.5.00'], milestone: true, track: 'ops-act', detail: '福利活动升级，新增兑换补签卡及终身会员活动。' },
+      { id: 'f-exam-countdown', title: '新增考试倒计时', sub: '备考目标日期倒计时提醒', category: '体验', month: '2025.11', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.5.00 (25.11)', '安卓 4.5.01 (26.01)'], milestone: false, detail: '新增考试倒计时功能，强化备考周期规划与目标感。' },
+      { id: 'f-forgetting-curve', title: '新增卡片遗忘曲线', sub: '可视化单卡记忆遗忘规律', category: '记忆', month: '2025.11', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.5.00 (25.11)', '安卓 4.9.00 (26.03)'], milestone: true, track: 'algo', detail: '新增卡片级遗忘曲线，直观展示单张卡片的遗忘趋势。' },
+      { id: 'f-edge-swipe-back', title: '学习时支持边缘右滑返回上一张卡片', sub: '复习/练习/回顾快捷回看手势', category: '体验', month: '2025.11', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.5.00 / 4.8.01', '安卓 5.9.00 (26.08)'], milestone: false, track: 'review-ux', detail: '支持从卡片边缘右滑快速返回上一张卡片，后续扩展至练习与回顾模式。' },
+      { id: 'f-reset-study-opt', title: '优化重置学习数据', sub: '学习记录重置流程完善', category: '记忆', month: '2025.11', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.5.00 (25.11)', '安卓 4.5.01 (26.01)'], milestone: false, track: 'schedule', detail: '优化重置学习数据功能交互与稳定性。' },
+      { id: 'f-early-review', title: '新增提前复习功能', sub: '支持主动提前复习卡片', category: '记忆', month: '2025.11', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.6.00 (25.11)', '安卓 4.6.00 (26.01)'], milestone: true, track: 'schedule', detail: '上线提前复习功能，允许学习者在考前或空闲时间提前巩固卡片。' },
+      { id: 'f-restore-edit', title: '新增二次编辑卡片恢复更新功能', sub: '收藏卡片可恢复为原作者内容', category: '内容', month: '2025.11', quarter: '25Q4', platforms: ['Web', 'iOS', 'Android'], versions: ['iOS 4.6.00 (25.11)', 'Web (26.01)', '安卓 4.6.00 (26.01)'], milestone: true, track: 'governance', detail: '对收藏卡片进行二次编辑后，支持一键恢复为原作者更新内容。' },
+      { id: 'f-float-ball-size', title: '新增手势悬浮球尺寸设置', sub: '自定义悬浮球大小', category: '体验', month: '2025.11', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.6.00 (25.11)', '安卓 4.8.01 (26.02)'], milestone: false, track: 'review-ux', detail: '支持自定义调节手势悬浮球尺寸大小。' },
+      { id: 'f-web-deck-update', title: '支持更新收藏牌组（查看更新详情）', sub: '网页端牌组详情查看作者更新', category: '内容', month: '2025.11', quarter: '25Q4', platforms: ['Web'], versions: ['Web (25.11)'], milestone: true, track: 'governance', detail: '网页端支持在牌组详情右上角查看收藏牌组的更新详情并同步更新。' },
+
+      // --- 2025.12 ---
+      { id: 'f-peripherals', title: '支持手柄、键盘外设控制（含键位提示）', sub: '外设高效盲操复习', category: '体验', month: '2025.12', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.7.00 / 4.8.01', '安卓 4.5.01 (26.01)'], milestone: true, track: 'handwriting', detail: '支持手柄与键盘外设控制复习，并可在学习卡片时显示键位提示。' },
+      { id: 'f-longpress-known', title: '支持长按认识按钮标识熟知', sub: '一键快捷标熟', category: '体验', month: '2025.12', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.7.00 (25.12)', '安卓 4.8.01 (26.02)'], milestone: false, track: 'review-ux', detail: '复习时支持长按“认识”按钮直接将卡片标识为熟知。' },
+      { id: 'f-practice-select', title: '练习模式新增全选、顺选、随机选卡方式', sub: '灵活自定义练习范围', category: '体验', month: '2025.12', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.7.00 (25.12)', '安卓 4.7.00 (26.02)'], milestone: true, detail: '练习模式新增全选、顺选、随机三种选卡方式，适配不同刷题场景。' },
+      { id: 'f-exam-font', title: '新增试卷字体', sub: '更多设置-字体设置切换', category: '体验', month: '2025.12', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.8.01 (25.12)', '安卓 4.9.00 (26.03)'], milestone: false, track: 'review-ux', detail: '新增试卷风格字体，可在字体设置中切换（后续优化加粗显示）。' },
+      { id: 'f-practice-filter-known', title: '练习模式自动选卡支持过滤熟知卡片', sub: '聚焦未掌握卡片高效练习', category: '体验', month: '2025.12', quarter: '25Q4', platforms: ['iOS', 'Android'], versions: ['iOS 4.8.01 (25.12)', '安卓 5.23.00 (26.11 优化)'], milestone: false, detail: '练习模式自动选卡支持过滤已熟知卡片，避免重复刷已掌握内容。' },
+      { id: 'f-review-prev-known', title: '复习页查看上张标熟 & 后台返回不重置答案', sub: '防止切后台丢失已展开答案', category: '体验', month: '2025.12', quarter: '25Q4', platforms: ['iOS'], versions: ['iOS 4.8.02'], milestone: false, track: 'review-ux', detail: '复习页支持查看上一张卡片的标识熟知情况，且从后台返回时不重置已显示的答案。' },
+      { id: 'f-perm-folder-opt', title: '优化自建牌组权限管理与移动文件夹', sub: '牌库整理与权限控制基础升级', category: '内容', month: '2025.12', quarter: '25Q4', platforms: ['Web', 'Android'], versions: ['Web (25.12)', '安卓 4.3.00'], milestone: false, track: 'governance', detail: '优化“我的牌库”页面、移动文件夹操作以及自建牌组权限管理。' },
+
+      // --- 2026.01 ---
+      { id: 'f-handwriting-v1', title: '新增复习手写板（含回顾、练习模式支持）', sub: '手写默写检验记忆', category: '体验', month: '2026.01', quarter: '26Q1', platforms: ['iOS', 'Android'], versions: ['iOS 4.9.00 / 4.9.01 (26.01)', '安卓 4.8.00 (26.02)'], milestone: true, track: 'handwriting', detail: '上线复习手写板用于手写默写检验记忆，并迅速扩展至回顾与练习模式。' },
+      { id: 'f-tablet-ui-opt', title: '优化平板字体大小与记忆反馈按钮', sub: '大屏平板阅读与操控适配', category: '体验', month: '2026.01', quarter: '26Q1', platforms: ['iOS', 'Android'], versions: ['iOS 4.9.00 / 4.9.01 (26.01)', '安卓 4.9.01 (26.03)'], milestone: false, track: 'review-ux', detail: '针对平板设备专项优化字体大小设置与记忆反馈按钮尺寸。' },
+      { id: 'f-early-by-deck', title: '提前复习支持自行选择牌组提前', sub: '按牌组精准提前复习', category: '记忆', month: '2026.01', quarter: '26Q1', platforms: ['iOS'], versions: ['iOS 4.11.00'], milestone: false, track: 'schedule', detail: '提前复习进一步细化，支持用户按需自行选择特定牌组进行提前复习。' },
+      { id: 'f-feedback-btn-custom', title: '新增反馈按钮个性化设置', sub: '自定义复习记忆反馈按钮', category: '体验', month: '2026.01', quarter: '26Q1', platforms: ['iOS', 'Android'], versions: ['iOS 4.11.00 (26.01)', '安卓 4.12.00 (26.04)'], milestone: false, track: 'review-ux', detail: '支持按个人习惯自定义底部反馈按钮显示方式。' },
+      { id: 'f-export-txt-pdf', title: '支持导出自建牌组为 TXT 或 PDF 文件', sub: '纸质打印与离线导出', category: '内容', month: '2026.01', quarter: '26Q1', platforms: ['Web'], versions: ['Web (26.01)'], milestone: true, track: 'io', detail: '网页端支持将自建牌组导出为 TXT 或 PDF 文件。' },
+      { id: 'f-card-report', title: '支持对收藏牌组进行卡片报错', sub: '学习者向作者反馈内容勘误', category: '内容', month: '2026.01', quarter: '26Q1', platforms: ['Web'], versions: ['Web (26.01)'], milestone: false, track: 'governance', detail: '网页端支持对收藏牌组中的错误卡片发起报错，助力内容质量共建。' },
+      { id: 'f-deck-size-web', title: '支持显示牌组大小', sub: '牌组占用空间可视化起点', category: '内容', month: '2026.01', quarter: '26Q1', platforms: ['Web'], versions: ['Web (26.01)'], milestone: false, track: 'governance', detail: '网页端开始展示牌组空间大小，为后续空间容量管理铺垫。' },
+      { id: 'f-batch-import-pro', title: '从文本批量导入新增专业模式', sub: '支持内容与卡片间跳转定位', category: '内容', month: '2026.01', quarter: '26Q1', platforms: ['Web'], versions: ['Web (26.01)'], milestone: false, track: 'io', detail: '文本批量导入新增专业模式，支持在原始文本与生成卡片间双向跳转定位。' },
+      { id: 'f-study-time-opt', title: '优化学习时长统计', sub: '学习投入时长记录更准确', category: '体验', month: '2026.01', quarter: '26Q1', platforms: ['Android'], versions: ['安卓 4.6.00'], milestone: false, detail: '优化学习时长统计逻辑与准确性。' },
+
+      // --- 2026.02 ---
+      { id: 'f-card-batch-ops', title: '新增卡片批量管理', sub: '批量熟知 / 取消熟知 / 移出规划 / 标记遗忘', category: '体验', month: '2026.02', quarter: '26Q1', platforms: ['iOS', 'Android'], versions: ['iOS 4.12.00 / 4.15.00', '安卓 4.11.00 (26.03)'], milestone: true, detail: '在选卡页、练习模式详情及错题集中支持对卡片执行批量熟知、取消熟知、移出规划与标记遗忘。' },
+      { id: 'f-card-edit-history', title: '新增卡片编辑历史', sub: '查看并还原自建牌组卡片历史版本', category: '内容', month: '2026.02', quarter: '26Q1', platforms: ['Web'], versions: ['Web (26.02)'], milestone: true, track: 'governance', detail: '网页端新增卡片级编辑历史，支持随时查看并还原历史版本。' },
+
+      // --- 2026.03 ---
+      { id: 'f-early-checkin', title: '新增提前签到功能', sub: '满足条件可提前完成当日签到', category: '体验', month: '2026.03', quarter: '26Q1', platforms: ['iOS', 'Android'], versions: ['iOS 4.13.00 (26.03)', '安卓 4.13.00 (26.04)'], milestone: true, track: 'checkin', detail: '新增提前签到功能，改善连续打卡体验，减少断签困扰。' },
+      { id: 'f-auto-dark', title: '支持自动跟随系统切换日夜间模式', sub: '暗色模式自动适配系统', category: '体验', month: '2026.03', quarter: '26Q1', platforms: ['Android'], versions: ['安卓 4.9.00'], milestone: false, track: 'review-ux', detail: '支持根据系统主题自动切换日间与夜间模式。' },
+      { id: 'f-share-code-poster', title: '分享牌组新增口令及图片分享', sub: '牌组口令与海报分发', category: '内容', month: '2026.03', quarter: '26Q1', platforms: ['Web', 'iOS', 'Android'], versions: ['Web (26.03)', 'iOS 4.14.00', '安卓 4.10.00'], milestone: true, track: 'creator', detail: '三端新增牌组口令分享及图片海报分享，大幅提升牌组传播便利性。' },
+      { id: 'f-web-pro', title: '网页端新增专业版模块', sub: '专业版权益覆盖至 Web 端', category: '商业', month: '2026.03', quarter: '26Q1', platforms: ['Web'], versions: ['Web (26.03)'], milestone: false, track: 'monetization', detail: '网页端上线专业版模块，完善多端会员体系。' },
+
+      // --- 2026.04 ---
+      { id: 'f-today-review-known', title: '今日回顾支持显示今日熟知卡片', sub: '当日学习成果完整复盘', category: '记忆', month: '2026.04', quarter: '26Q2', platforms: ['Android'], versions: ['安卓 4.11.01'], milestone: false, track: 'practice', detail: '优化今日回顾，支持查看当天标识为熟知的卡片。' },
+      { id: 'f-select-today-due', title: '选卡页面显示“今日待复习”卡片', sub: '清晰掌握当日待复习任务', category: '记忆', month: '2026.04', quarter: '26Q2', platforms: ['Android'], versions: ['安卓 4.12.00'], milestone: false, track: 'schedule', detail: '优化选卡页面，清晰展示“今日待复习”卡片集合。' },
+      { id: 'f-wechat-remind', title: '学习提醒新增微信提醒方式', sub: '微信通道每日学习提醒', category: '体验', month: '2026.04', quarter: '26Q2', platforms: ['iOS', 'Android'], versions: ['iOS 4.16.00', '安卓 4.14.01'], milestone: true, track: 'checkin', detail: '优化学习提醒模块，新增微信提醒方式，提升每日复习触达率。' },
+      { id: 'f-deck-quota', title: '支持单独设置牌组新学、复习学习量', sub: '分牌组精细调控每日学习量', category: '记忆', month: '2026.04', quarter: '26Q2', platforms: ['iOS', 'Android'], versions: ['iOS 5.0.00', '安卓 5.0.00'], milestone: true, track: 'schedule', detail: '5.0.00 重大更新：支持在牌库针对每个牌组单独配置新学量与复习量。' },
+      { id: 'f-author-home-social', title: '作者主页支持添加/排序社媒 Link & 作者海报分享', sub: '创作者个人主页升级', category: '内容', month: '2026.04', quarter: '26Q2', platforms: ['iOS', 'Android'], versions: ['iOS 5.0.00 / 5.2.00', '安卓 5.0.00 / 5.2.00'], milestone: true, track: 'creator', detail: '作者主页支持添加并修改社媒 Link 排序，同时新增作者海报分享。' },
+      { id: 'f-export-excel', title: '自建牌组新增 Excel 导出', sub: '支持表格格式导出牌组', category: '内容', month: '2026.04', quarter: '26Q2', platforms: ['Web'], versions: ['Web (26.04)'], milestone: false, track: 'io', detail: '网页端自建牌组新增 Excel 格式导出，方便表格化管理与二次加工。' },
+      { id: 'f-card-wordcount-web', title: '编辑卡片支持显示卡片字数', sub: '实时查看单卡字数', category: '内容', month: '2026.04', quarter: '26Q2', platforms: ['Web'], versions: ['Web (26.04)'], milestone: false, track: 'governance', detail: '网页端编辑卡片时支持实时显示当前卡片字数。' },
+
+      // --- 2026.05 ---
+      { id: 'f-card-pause', title: '新增卡片暂停复习', sub: '支持挂起暂不复习的卡片', category: '记忆', month: '2026.05', quarter: '26Q2', platforms: ['iOS', 'Android'], versions: ['iOS 5.1.00', '安卓 5.1.00'], milestone: true, track: 'schedule', detail: '上线卡片暂停复习功能，用户可灵活暂停无需当前复习的卡片。' },
+      { id: 'f-original-claim', title: '新增牌组原创声明', sub: '强化创作者内容版权标识', category: '内容', month: '2026.05', quarter: '26Q2', platforms: ['Web', 'iOS', 'Android'], versions: ['Web (26.05)', 'iOS 5.1.00', '安卓 5.1.00'], milestone: true, track: 'governance', detail: '三端新增牌组原创声明功能，明确优质牌组原创归属。' },
+      { id: 'f-deck-study-status', title: '牌库页面支持显示牌组学习状态', sub: '一目了然查看各牌组学习进度', category: '记忆', month: '2026.05', quarter: '26Q2', platforms: ['iOS', 'Android'], versions: ['iOS 5.1.00', '安卓 5.1.00'], milestone: false, track: 'schedule', detail: '优化牌库页面，直观展示每个牌组当前的学习状态。' },
+      { id: 'f-review-filter', title: '学习回顾新增牌组筛选功能', sub: '按牌组维度筛选回顾记录', category: '记忆', month: '2026.05', quarter: '26Q2', platforms: ['iOS', 'Android'], versions: ['iOS 5.2.00', '安卓 5.2.00'], milestone: false, track: 'practice', detail: '学习回顾支持按牌组筛选，方便分学科集中复盘。' },
+      { id: 'f-sms-login', title: '新增验证码注册登录', sub: '简化账号注册与登录路径', category: '体验', month: '2026.05', quarter: '26Q2', platforms: ['iOS', 'Android'], versions: ['iOS 5.2.00', '安卓 5.2.00'], milestone: false, detail: '双端新增手机号验证码注册与登录方式。' },
+      { id: 'f-deck-edit-history', title: '新增牌组编辑历史', sub: '牌组级别变更记录可追溯', category: '内容', month: '2026.05', quarter: '26Q2', platforms: ['Web'], versions: ['Web (26.05)'], milestone: true, track: 'governance', detail: '网页端新增牌组编辑历史，便于作者与协作者回溯牌组改动。' },
+      { id: 'f-large-deck-perf', title: '优化大型牌组加载速度', sub: '大牌组打开与编辑更流畅', category: '体验', month: '2026.05', quarter: '26Q2', platforms: ['Web'], versions: ['Web (26.05)'], milestone: false, track: 'review-ux', detail: '专项优化网页端大型牌组加载性能。' },
+
+      // --- 2026.06 ---
+      { id: 'f-handwriting-height', title: '手写板支持修改按钮位置及更多高度', sub: '手写区布局高度自由调节', category: '体验', month: '2026.06', quarter: '26Q2', platforms: ['iOS', 'Android'], versions: ['iOS 5.3.00', '安卓 5.3.00'], milestone: false, track: 'handwriting', detail: '优化手写板交互，支持自定义修改按钮位置及更多手写区域高度。' },
+      { id: 'f-handwriting-clear', title: '手写板支持长按撤回清空内容', sub: '一键快速清空手写画布', category: '体验', month: '2026.06', quarter: '26Q2', platforms: ['iOS', 'Android'], versions: ['iOS 5.4.00', '安卓 5.4.00'], milestone: false, track: 'handwriting', detail: '手写板新增“长按撤回清空全部内容”快捷操作。' },
+      { id: 'f-review-progress', title: '回顾模式支持显示当前卡片回顾进度', sub: '明确当前回顾剩余进度', category: '记忆', month: '2026.06', quarter: '26Q2', platforms: ['iOS', 'Android'], versions: ['iOS 5.4.00', '安卓 5.4.00'], milestone: false, track: 'practice', detail: '回顾模式新增当前卡片回顾进度展示。' },
+      { id: 'f-deck-group-perf', title: '优化牌组分组与多牌组加载速度', sub: '牌组数量较多时流畅度提升', category: '内容', month: '2026.06', quarter: '26Q2', platforms: ['Web', 'iOS', 'Android'], versions: ['Web (26.06)', 'iOS 5.3.00/5.3.02', '安卓 5.3.00/5.3.03'], milestone: false, track: 'governance', detail: '优化牌组分组管理，并显著提升牌组数量较多及收藏/进入牌组时的加载速度。' },
+      { id: 'f-pay-opt', title: '优化支付模块', sub: '付费转化链路体验优化', category: '商业', month: '2026.06', quarter: '26Q2', platforms: ['iOS'], versions: ['iOS 5.3.01'], milestone: false, track: 'monetization', detail: '专项优化 iOS 支付模块体验与稳定性。' },
+      { id: 'f-deck-collection', title: '新增牌组合集', sub: '个人主页分类展示系列牌组', category: '内容', month: '2026.06', quarter: '26Q2', platforms: ['iOS', 'Android'], versions: ['iOS 5.5.00', '安卓 5.5.00'], milestone: true, track: 'creator', detail: '新增牌组合集，创作者可在个人主页按系列分类聚合展示牌组。' },
+      { id: 'f-pdf-watermark', title: 'PDF 导出新增隐藏答案及水印设置', sub: '优化自测打印与公式字号', category: '体验', month: '2026.06', quarter: '26Q2', platforms: ['Web'], versions: ['Web (26.06)'], milestone: false, track: 'io', detail: 'PDF 导出支持隐藏答案（便于模拟测试）和水印设置，并优化公式在 PDF 中的字体大小。' },
+      { id: 'f-open-api', title: '新增开放 API', sub: '更多开放能力逐步支持中', category: 'AI', month: '2026.06', quarter: '26Q2', platforms: ['Web'], versions: ['Web (26.06)'], milestone: true, track: 'ai', detail: '网页端上线开放 API，为外部工具联动与 AI 自动化制卡打开生态入口。' },
+      { id: 'f-member-study-data', title: '支持查看自建牌组下在学成员的学习数据', sub: '追踪牌组学习者的学习进度', category: '记忆', month: '2026.06', quarter: '26Q2', platforms: ['Web'], versions: ['Web (26.06)'], milestone: true, track: 'algo', detail: '牌组作者可在网页端查看自建牌组下在学成员的学习数据。' },
+      { id: 'f-collab-feedback-history', title: '支持协作者查看牌组反馈及牌组历史', sub: '多人协同维护权限完善', category: '内容', month: '2026.06', quarter: '26Q2', platforms: ['Web'], versions: ['Web (26.06)'], milestone: false, track: 'governance', detail: '开放牌组协作者查看卡片反馈与牌组编辑历史权限。' },
+
+      // --- 2026.07 ---
+      { id: 'f-ext-link', title: '支持外部链接语法', sub: '卡片文本嵌入链接点击跳转', category: '内容', month: '2026.07', quarter: '26Q3', platforms: ['Web', 'iOS', 'Android'], versions: ['Web (26.07)', 'iOS 5.6.00', '安卓 5.6.00'], milestone: true, track: 'syntax', detail: '三端支持卡片外部链接语法，可在卡片内直接嵌入外部资料链接点击跳转。' },
+      { id: 'f-longpress-hide-ans', title: '支持复习页面长按忘记按钮隐藏答案', sub: '防误触重新回忆', category: '体验', month: '2026.07', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['iOS 5.6.00', '安卓 5.6.00'], milestone: false, track: 'review-ux', detail: '复习页面支持长按“忘记”按钮临时隐藏已展开的答案。' },
+      { id: 'f-mem-algo-mod', title: '新增记忆算法模块', sub: '记忆算法独立模块上线', category: '记忆', month: '2026.07', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['iOS 5.7.00', '安卓 5.7.00'], milestone: true, track: 'algo', detail: '双端新增独立的记忆算法模块，系统化呈现记忆算法能力。' },
+      { id: 'f-tf-template', title: '优化选择题，提供判断题模板', sub: '新增判断题快捷制卡模板', category: '内容', month: '2026.07', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['iOS 5.8.00', '安卓 5.8.00'], milestone: false, track: 'syntax', detail: '优化选择题制卡体验，提供开箱即用的判断题模板。' },
+      { id: 'f-web-shortcuts', title: '优化制卡快捷键提示，新增斜体/下划线/上下标快捷键', sub: '高频排版快捷键效率提升', category: '体验', month: '2026.07', quarter: '26Q3', platforms: ['Web'], versions: ['Web (26.07)'], milestone: false, track: 'review-ux', detail: '网页端优化制卡快捷键提示（右下角【?】查看），新增斜体、下划线、上/下标等快捷键。' },
+      { id: 'f-core-infra', title: '优化底层能力，提升兼容性与稳定性', sub: '为后续大特性升级夯实底座', category: '其他', month: '2026.07', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['iOS 5.8.00', '安卓 5.8.00'], milestone: false, detail: '优化部分底层能力，提升后续功能的兼容性与稳定性。' },
+
+      // --- 2026.08 ---
+      { id: 'f-inline-formula', title: '支持行内公式', sub: '文本与公式自然混排', category: '内容', month: '2026.08', quarter: '26Q3', platforms: ['Web', 'iOS', 'Android'], versions: ['Web (26.08)', 'App 5.9.00+'], milestone: true, track: 'syntax', detail: '支持在卡片文本中嵌入行内公式，大幅提升理工科制卡排版美观度。' },
+      { id: 'f-formula-cloze-choice', title: '支持整条公式挖空 & 选择题选项插入公式', sub: '公式与挖空/选择题深度结合', category: '内容', month: '2026.08', quarter: '26Q3', platforms: ['Web', 'iOS', 'Android'], versions: ['Web (26.08)', 'iOS 5.12.00', '安卓 5.11.00'], milestone: true, track: 'syntax', detail: '网页端支持整条公式挖空及选择题选项插入公式，双端 Web 渲染同步适配。' },
+      { id: 'f-deck-trash', title: '新增自建牌组回收站', sub: '误删牌组可安全找回', category: '内容', month: '2026.08', quarter: '26Q3', platforms: ['Web'], versions: ['Web (26.08)'], milestone: true, track: 'governance', detail: '网页端上线自建牌组回收站，防止误删牌组造成内容资产损失。' },
+      { id: 'f-img-meta', title: '图片编辑弹窗支持查看图片 ID、尺寸和文件大小', sub: '媒体资源元信息透明化', category: '内容', month: '2026.08', quarter: '26Q3', platforms: ['Web'], versions: ['Web (26.08)'], milestone: false, track: 'media', detail: '网页端图片编辑弹窗新增图片 ID、像素尺寸及文件大小显示。' },
+      { id: 'f-deck-size-app', title: '新增牌组大小及文件信息（App 端）', sub: '移动端查看牌组体积与文件详情', category: '内容', month: '2026.08', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['iOS 5.10.00', '安卓 5.10.00'], milestone: false, track: 'governance', detail: 'App 端补齐牌组大小及文件信息展示。' },
+      { id: 'f-difficulty-curve', title: '新增记忆历史-遗忘曲线-难度曲线', sub: '遗忘与难度双曲线深度可视化', category: '记忆', month: '2026.08', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['iOS 5.10.00 (26.08)', '安卓 5.13.00 (26.09)'], milestone: true, track: 'algo', detail: '在记忆历史中并列呈现遗忘曲线与难度曲线，深入洞察单卡记忆难度变化。' },
+      { id: 'f-checkin-avatar', title: '新增墨墨签到头像', sub: '签到视觉趣味化升级', category: '体验', month: '2026.08', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['iOS 5.10.00', '安卓 5.10.00'], milestone: false, track: 'checkin', detail: '新增墨墨主题签到头像，增强每日打卡仪式感。' },
+      { id: 'f-checkin-quick-pick', title: '签到页-添加新卡可一键选卡', sub: '打卡后极速续学加卡', category: '体验', month: '2026.08', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['iOS 5.10.00', '安卓 5.10.00'], milestone: false, track: 'checkin', detail: '签到页“添加新卡”支持一键选卡，缩短加卡操作路径。' },
+      { id: 'f-hide-navbar', title: '支持长按查看答案按钮隐藏导航栏', sub: '沉浸式全屏复习视图', category: '体验', month: '2026.08', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['iOS 5.11.00 (26.08)', '安卓 5.13.00 (26.09)'], milestone: false, track: 'review-ux', detail: '复习时支持长按查看答案按钮隐藏顶部导航栏，释放更多屏幕阅读空间。' },
+      { id: 'f-author-search', title: '作者主页支持搜索公开牌组', sub: '创作者主页内容快速检索', category: '内容', month: '2026.08', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['iOS 5.12.00', '安卓 5.11.00'], milestone: false, track: 'creator', detail: '优化作者主页，支持直接搜索作者公开的全部牌组。' },
+
+      // --- 2026.09 ---
+      { id: 'f-charge-plan', title: '新增充电计划', sub: '创作者个人充电 / 专属牌组免消耗学习', category: '商业', month: '2026.09', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['iOS 5.13.00', '安卓 5.12.00'], milestone: true, track: 'monetization', detail: '上线充电计划：支持为创作者个人充电表达支持，以及为充电专属牌组充电解锁全部内容并享受免消耗学习。' },
+      { id: 'f-unselected-pause', title: '支持未选卡片暂停学习', sub: '未加入规划的卡片可直接挂起暂停', category: '记忆', month: '2026.09', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['iOS 5.14.00', '安卓 5.14.00'], milestone: true, track: 'schedule', detail: '扩展暂停学习范围，未选中的卡片也支持直接暂停学习。' },
+      { id: 'f-space-alert', title: '新增牌组空间容量提示', sub: '空间容量使用状态主动提示', category: '内容', month: '2026.09', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['iOS 5.15.00', '安卓 5.15.00'], milestone: true, track: 'governance', detail: '双端新增牌组空间容量提示，强化空间配额感知。' },
+      { id: 'f-verify-question', title: '收藏需作者同意的牌组支持设置验证问题', sub: '私密/课程牌组准入校验', category: '内容', month: '2026.09', quarter: '26Q3', platforms: ['Web', 'iOS', 'Android'], versions: ['Web (26.09)', 'iOS 5.15.00', '安卓 5.15.00'], milestone: true, track: 'governance', detail: '牌组权限管理升级，收藏需作者同意时支持自定义设置验证问题。' },
+      { id: 'f-formula-partial', title: '支持公式部分挖空', sub: '公式编辑弹窗选中源码局部挖空', category: '内容', month: '2026.09', quarter: '26Q3', platforms: ['Web'], versions: ['Web (26.09)'], milestone: true, track: 'syntax', detail: '支持进入公式编辑弹窗选中公式源码进行局部挖空（App 需 5.11.00+）。' },
+      { id: 'f-list-indent', title: '优化无序列表样式，支持 Tab 键缩进', sub: '层级笔记排版更顺手', category: '内容', month: '2026.09', quarter: '26Q3', platforms: ['Web', 'iOS', 'Android'], versions: ['Web (26.09)', 'iOS 5.15.00', '安卓 5.15.00'], milestone: false, track: 'syntax', detail: '三端优化无序列表样式，网页端支持 Tab 键快速缩进。' },
+      { id: 'f-card-trash', title: '自建牌组内新增卡片回收站（保留 1 年）', sub: '支持找回一年内删除的卡片', category: '内容', month: '2026.09', quarter: '26Q3', platforms: ['Web'], versions: ['Web (26.09)'], milestone: true, track: 'governance', detail: '自建牌组内新增卡片级回收站，可找回一年内误删的卡片。' },
+      { id: 'f-memcoin-opt', title: '优化记忆币管理模块', sub: '虚拟货币与权益管理升级', category: '商业', month: '2026.09', quarter: '26Q3', platforms: ['Web'], versions: ['Web (26.09)'], milestone: false, track: 'monetization', detail: '网页端优化记忆币管理模块。' },
+      { id: 'f-early-manual-pick', title: '选卡页支持手动选择卡片提前复习', sub: '精准到单卡的手动提前复习', category: '记忆', month: '2026.09', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['安卓 5.16.00 (26.09)', 'iOS 5.16.00 (26.10)'], milestone: true, track: 'schedule', detail: '选卡页支持手动勾选任意单张卡片加入提前复习。' },
+      { id: 'f-pro-char-limit', title: '为专业版提供更高的卡片字数上限', sub: '专业版重度制卡差异化权益', category: '商业', month: '2026.09', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['安卓 5.16.00 (26.09)', 'iOS 5.16.00 (26.10)'], milestone: false, track: 'monetization', detail: '为专业版用户开放更高的单卡字数上限。' },
+      { id: 'f-audio-record', title: '编辑卡片支持录制上传音频', sub: 'App 端直接录音制卡', category: '内容', month: '2026.09', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['安卓 5.16.00 (26.09)', 'iOS 5.16.00 (26.10)'], milestone: false, track: 'media', detail: '移动端编辑卡片支持直接录制并上传音频。' },
+      { id: 'f-jump-orig-deck', title: '复习页支持跳转当前卡片在原牌组的位置', sub: '复习中一键回溯上下文章节', category: '体验', month: '2026.09', quarter: '26Q3', platforms: ['iOS', 'Android'], versions: ['安卓 5.16.00 (26.09)', 'iOS 5.16.00 (26.10)'], milestone: false, track: 'review-ux', detail: '复习页支持一键跳转到当前卡片在原牌组目录中的对应位置。' },
+
+      // --- 2026.10 ---
+      { id: 'f-switch-speed', title: '优化复习页切卡速度', sub: '高频刷卡响应更跟手', category: '体验', month: '2026.10', quarter: '26Q4', platforms: ['iOS', 'Android'], versions: ['iOS 5.17.00', '安卓 5.17.00'], milestone: false, track: 'review-ux', detail: '专项优化复习页面切换卡片的响应速度。' },
+      { id: 'f-cloud-sync-tip', title: '优化云端新学习数据提示', sub: '多设备切换同步感知更清晰', category: '体验', month: '2026.10', quarter: '26Q4', platforms: ['iOS', 'Android'], versions: ['iOS 5.18.00', '安卓 5.18.00'], milestone: false, detail: '优化多设备间云端新学习数据的同步提示体验。' },
+      { id: 'f-third-font', title: '适配部分机型第三方系统字体在卡片中的显示', sub: '个性字体兼容性完善', category: '体验', month: '2026.10', quarter: '26Q4', platforms: ['Android'], versions: ['安卓 5.18.01'], milestone: false, track: 'review-ux', detail: '适配安卓部分机型第三方系统字体在卡片内的正常显示。' },
+      { id: 'f-handwriting-scroll', title: '手写板支持手写同时双指滑动底层长卡片', sub: '解决手写与长卡片浏览冲突', category: '体验', month: '2026.10', quarter: '26Q4', platforms: ['iOS', 'Android'], versions: ['iOS 5.19.00', '安卓 5.19.00'], milestone: true, track: 'handwriting', detail: '打开手写板书写的同时可用双指直接滑动手写板下的长卡片内容。' },
+      { id: 'f-card-size-all', title: '编辑卡片页新增显示当前卡片大小及字数', sub: '全端统一卡片体积与字数感知', category: '内容', month: '2026.10', quarter: '26Q4', platforms: ['Web', 'iOS', 'Android'], versions: ['Web (26.10)', 'iOS 5.20.00', '安卓 5.20.00'], milestone: false, track: 'governance', detail: 'Web 与 App 编辑卡片页均支持实时查看当前卡片文件大小与字数。' },
+      { id: 'f-relearn-entry', title: '优化牌组重新学习入口', sub: '二刷/重学路径更顺畅', category: '记忆', month: '2026.10', quarter: '26Q4', platforms: ['iOS', 'Android'], versions: ['iOS 5.20.00', '安卓 5.20.00'], milestone: false, track: 'schedule', detail: '优化牌组重新学习入口与交互。' },
+      { id: 'f-view-restorable', title: '支持查看二次编辑卡片可恢复更新的内容', sub: '恢复前可预览原作者差异内容', category: '内容', month: '2026.10', quarter: '26Q4', platforms: ['Web'], versions: ['Web (26.10)'], milestone: false, track: 'governance', detail: '网页端支持在恢复更新前查看二次编辑卡片具体可恢复的内容。' },
+      { id: 'f-deck-msg-center', title: '“我的牌库”页新增牌组消息中心', sub: '牌组协作与动态消息统一收口', category: '内容', month: '2026.10', quarter: '26Q4', platforms: ['Web'], versions: ['Web (26.10)'], milestone: true, track: 'governance', detail: '网页端“我的牌库”上线牌组消息中心，集中管理牌组相关消息。' },
+      { id: 'f-web-dark', title: '网页端新增夜间模式', sub: 'Web 端深色护眼模式上线', category: '体验', month: '2026.10', quarter: '26Q4', platforms: ['Web'], versions: ['Web (26.10)'], milestone: true, track: 'review-ux', detail: '网页端正式上线夜间模式，补齐桌面端长时间制卡的护眼体验。' },
+      { id: 'f-space-page-opt', title: '优化牌组空间容量页 & 回收站', sub: '空间管理与回收站体验完善', category: '内容', month: '2026.10', quarter: '26Q4', platforms: ['Web'], versions: ['Web (26.10)'], milestone: false, track: 'governance', detail: '网页端优化牌组空间容量页及牌组/卡片回收站体验。' },
+
+      // --- 2026.11 ---
+      { id: 'f-deck-update-detail', title: '新增牌组更新详情（App 端查看具体更新卡片）', sub: '移动端直观查看收藏牌组更新内容', category: '内容', month: '2026.11', quarter: '26Q4', platforms: ['iOS', 'Android'], versions: ['iOS 5.23.00', '安卓 5.23.00'], milestone: true, track: 'governance', detail: 'App 端新增牌组更新详情，可直接查看收藏牌组具体更新了哪些卡片内容。' },
+      { id: 'f-known-remove-opt', title: '优化熟知卡片移出学习逻辑', sub: '标熟卡片退出规划逻辑更合理', category: '记忆', month: '2026.11', quarter: '26Q4', platforms: ['iOS', 'Android'], versions: ['iOS 5.23.00', '安卓 5.23.00'], milestone: false, track: 'schedule', detail: '双端优化熟知卡片移出学习的流转逻辑。' },
+      { id: 'f-code-block', title: '新增代码块语法', sub: '支持把代码优雅写进卡片', category: '内容', month: '2026.11', quarter: '26Q4', platforms: ['Web', 'iOS', 'Android'], versions: ['Web (26.11)', 'iOS 5.24.00', '安卓 5.24.00'], milestone: true, track: 'syntax', detail: '三端支持代码块语法，满足编程与计算机类卡片的清晰排版需求。' },
+      { id: 'f-camera-upload', title: '增加拍照上传图片入口', sub: '线下纸质资料即拍即制卡', category: '内容', month: '2026.11', quarter: '26Q4', platforms: ['Android'], versions: ['安卓 5.24.00'], milestone: false, track: 'media', detail: '安卓端新增拍照上传图片入口，缩短拍图制卡路径。' },
+      { id: 'f-cloze-style', title: '支持挖空内文本添加样式', sub: '挖空区域支持富文本格式', category: '内容', month: '2026.11', quarter: '26Q4', platforms: ['Web', 'iOS', 'Android'], versions: ['Web (26.11)', 'iOS 5.25.00', '安卓 5.25.00'], milestone: true, track: 'syntax', detail: '三端支持在挖空内文本叠加富文本样式。' },
+      { id: 'f-batch-revert-edit', title: '支持批量撤回对收藏卡片的二次编辑', sub: '一键批量还原为原作者版本', category: '内容', month: '2026.11', quarter: '26Q4', platforms: ['Web'], versions: ['Web (26.11)'], milestone: false, track: 'governance', detail: '网页端支持批量撤回对收藏卡片的二次编辑内容。' },
+      { id: 'f-creator-incentive-hide', title: '优化创作激励，可选择隐藏部分牌组', sub: '激励展示维度更可控', category: '商业', month: '2026.11', quarter: '26Q4', platforms: ['Web'], versions: ['Web (26.11)'], milestone: false, track: 'monetization', detail: '网页端优化创作激励，支持创作者按需隐藏部分牌组。' },
+      { id: 'f-multiline-edit', title: '优化对卡片跨行文本的编辑', sub: '移动端长文本跨行编辑更顺畅', category: '体验', month: '2026.11', quarter: '26Q4', platforms: ['iOS', 'Android'], versions: ['iOS 5.25.00', '安卓 5.25.00'], milestone: false, track: 'review-ux', detail: '双端优化移动端对卡片跨行文本的编辑体验。' },
+      { id: 'f-card-ref-toggle-ans', title: '卡片引用弹窗支持查看或隐藏卡片答案', sub: '优化卡片引用交互，支持按需显隐答案', category: '体验', month: '2026.11', quarter: '26Q4', platforms: ['iOS', 'Android'], versions: ['iOS 5.26.00', '安卓 5.26.00'], milestone: false, detail: '双端优化卡片引用体验，支持在引用弹窗中主动查看或隐藏被引用卡片的答案。' },
+      { id: 'f-fav-deck-update-opt', title: '优化收藏牌组更新', sub: '收藏牌组同步更新流程优化', category: '内容', month: '2026.11', quarter: '26Q4', platforms: ['iOS', 'Android'], versions: ['iOS 5.26.00', '安卓 5.26.00'], milestone: false, detail: '双端持续优化收藏牌组更新体验。' },
+      { id: 'f-share-link-code-opt', title: '优化分享链接及口令识别', sub: '提升分享链接与口令解析成功率', category: '内容', month: '2026.11', quarter: '26Q4', platforms: ['iOS', 'Android'], versions: ['iOS 5.26.00', '安卓 5.26.00'], milestone: false, detail: '双端优化牌组分享链接及口令识别体验。' }
+    ];
+
+    // =========================================================================
+    // 3. State
+    // =========================================================================
+    const state = {
+      selectedMonth: '',       // '' = all months, or '2025.09'..'2026.11'
+      selectedCats: new Set(),
+      selectedPlats: new Set(),
+      onlyNew: false,
+      theme: 'light'
+    };
+
+    const catMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+
+    // 100% objective quantitative rule: changelog entry is 新增/支持/上线 vs 优化/适配/恢复
+    function isNewFeature(f) {
+      return !/^(优化|适配|恢复)/.test(f.title);
+    }
+
+    function getFilteredFeatures() {
+      return FEATURES.filter(f => {
+        if (state.selectedMonth && f.month !== state.selectedMonth) return false;
+        if (state.selectedCats.size > 0 && !state.selectedCats.has(f.category)) return false;
+        if (state.selectedPlats.size > 0 && !f.platforms.some(p => state.selectedPlats.has(p))) return false;
+        if (state.onlyNew && !isNewFeature(f)) return false;
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // 4. Render Helpers
+    // =========================================================================
+    function renderKPIs(filtered) {
+      const total = filtered.length;
+      const newCount = filtered.filter(isNewFeature).length;
+      const optCount = total - newCount;
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label"><span>收录更新总数</span><span>15 个月</span></div>
+          <div class="kpi-val">${total} <span style="font-size:13px;font-weight:500;color:var(--text-muted)">/ ${FEATURES.length} 项</span></div>
+          <div class="kpi-sub">全量收录功能新增与优化（仅剔除纯 Bug 修复）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>新增功能</span><span>按日志原文定量口径</span></div>
+          <div class="kpi-val" style="color:var(--accent);">${newCount} <span style="font-size:13px;font-weight:500;color:var(--text-muted)">项（优化/适配 ${optCount} 项）</span></div>
+          <div class="kpi-sub">严格按发版日志原文区分：新增 / 支持类功能占比 ${total ? Math.round(newCount / total * 100) : 0}%</div>
+        </div>
+      `;
+    }
+
+    function renderFilters() {
+      const monthEl = document.getElementById('monthSelect');
+      if (monthEl.options.length === 0) {
+        monthEl.innerHTML = `<option value="">全部月份（15 个月）</option>` +
+          MONTHS.map(m => `<option value="${m}">${m}</option>`).join('');
+      }
+      monthEl.value = state.selectedMonth;
+
+      const catEl = document.getElementById('catFilters');
+      catEl.innerHTML = CATEGORIES.map(c => {
+        const active = state.selectedCats.has(c.id);
+        const color = `var(${c.colorVar})`;
+        const style = active ? `background:${color};border-color:${color};` : '';
+        return `
+          <button class="chip ${active ? 'active' : ''}" data-cat="${c.id}" style="${style}">
+            <span class="chip-dot" style="background:${active ? '#fff' : color}"></span>
+            ${c.id}
+          </button>
+        `;
+      }).join('');
+
+      const platEl = document.getElementById('platFilters');
+      platEl.innerHTML = PLATFORMS.map(p => {
+        const active = state.selectedPlats.has(p);
+        const style = active ? `background:var(--accent);border-color:var(--accent);` : '';
+        return `<button class="chip ${active ? 'active' : ''}" data-plat="${p}" style="${style}">${p}</button>`;
+      }).join('');
+
+      catEl.querySelectorAll('.chip').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.cat;
+          if (state.selectedCats.has(id)) state.selectedCats.delete(id);
+          else state.selectedCats.add(id);
+          renderAll();
+        };
+      });
+
+      platEl.querySelectorAll('.chip').forEach(btn => {
+        btn.onclick = () => {
+          const p = btn.dataset.plat;
+          if (state.selectedPlats.has(p)) state.selectedPlats.delete(p);
+          else state.selectedPlats.add(p);
+          renderAll();
+        };
+      });
+    }
+
+    // =========================================================================
+    // 5. VIEW 1: Matrix
+    // =========================================================================
+    function renderMatrix(filtered) {
+      const isQ = state.granularity === 'quarter';
+      const cols = isQ
+        ? QUARTERS.map(q => ({ id: q.id, label: q.label, sub: q.theme }))
+        : MONTHS.map(m => ({ id: m, label: m, sub: '' }));
+
+      document.getElementById('btnResetFocus').style.display =
+        (state.highlightRow || state.highlightCol) ? 'inline-flex' : 'none';
+
+      let html = `<table class="matrix ${isQ ? 'mode-quarter' : 'mode-month'}"><thead><tr>`;
+      html += `<th class="col-cat">模块 \\ 时间</th>`;
+      cols.forEach(col => {
+        const colItems = filtered.filter(f => (isQ ? f.quarter : f.month) === col.id);
+        const hl = state.highlightCol === col.id ? 'col-hl' : '';
+        html += `
+          <th class="col-time ${hl}" data-col="${col.id}">
+            <div class="th-period">
+              <span>${col.label}</span>
+              <span class="th-count">${colItems.length}</span>
+            </div>
+            ${col.sub ? `<div class="th-theme">${col.sub}</div>` : ''}
+          </th>
+        `;
+      });
+      html += `</tr></thead><tbody>`;
+
+      CATEGORIES.forEach(cat => {
+        if (state.selectedCats.size > 0 && !state.selectedCats.has(cat.id)) return;
+        const rowItems = filtered.filter(f => f.category === cat.id);
+        const rowClass = state.highlightRow
+          ? (state.highlightRow === cat.id ? 'row-hl' : 'row-dim')
+          : '';
+
+        html += `<tr class="${rowClass}">`;
+        html += `
+          <th class="row-cat" data-row="${cat.id}">
+            <div class="cat-header">
+              <div class="cat-name-row">
+                <span class="cat-bar" style="background:var(${cat.colorVar})"></span>
+                <span>${cat.id}</span>
+              </div>
+              <div class="cat-meta">${rowItems.length} 项更新</div>
+            </div>
+          </th>
+        `;
+
+        cols.forEach(col => {
+          const items = rowItems.filter(f => (isQ ? f.quarter : f.month) === col.id);
+          const colDim = state.highlightCol && state.highlightCol !== col.id ? 'col-dim' : '';
+          const colHl = state.highlightCol === col.id ? 'col-hl' : '';
+
+          html += `<td class="${colDim} ${colHl}">`;
+          if (items.length === 0) {
+            html += `<div class="cell-empty">·</div>`;
+          } else {
+            html += `<div class="cell-list">`;
+            items.forEach(f => {
+              const bg = `var(${cat.bgVar})`;
+              const borderLeft = f.milestone ? `border-left-color:var(${cat.colorVar});` : '';
+              html += `
+                <div class="feat-card ${f.milestone ? 'milestone' : ''}" data-fid="${f.id}" style="background:${bg};${borderLeft}">
+                  <div class="feat-title">
+                    ${f.milestone ? '<span class="star-badge">★</span>' : ''}
+                    <span>${f.title}</span>
+                  </div>
+                  <div class="feat-sub">${f.sub}</div>
+                  <div class="feat-foot">
+                    <span class="plat-tags">${f.platforms.map(p => `<span class="plat-tag">${p}</span>`).join('')}</span>
+                    ${isQ ? `<span class="month-tag">${f.month.slice(2)}</span>` : ''}
+                  </div>
+                </div>
+              `;
+            });
+            html += `</div>`;
+          }
+          html += `</td>`;
+        });
+        html += `</tr>`;
+      });
+
+      html += `</tbody></table>`;
+      const wrap = document.getElementById('matrixScroll');
+      wrap.innerHTML = html;
+
+      // Bind interactions
+      wrap.querySelectorAll('.feat-card').forEach(el => {
+        el.onclick = () => openDrawer(el.dataset.fid);
+      });
+      wrap.querySelectorAll('th.row-cat').forEach(el => {
+        el.onclick = () => {
+          const r = el.dataset.row;
+          state.highlightRow = state.highlightRow === r ? null : r;
+          renderMatrix(getFilteredFeatures());
+        };
+      });
+      wrap.querySelectorAll('thead th.col-time').forEach(el => {
+        el.onclick = () => {
+          const c = el.dataset.col;
+          state.highlightCol = state.highlightCol === c ? null : c;
+          renderMatrix(getFilteredFeatures());
+        };
+      });
+    }
+
+    // Official Markji taxonomy-aligned topics inside each big category (参考《用户许愿合集》人工标签体系)
+    const CATEGORY_TOPICS = {
+      '记忆': [
+        { name: '区分学习量与规划', summary: '从全局统一学习量演进至分牌组独立调控新学/复习量，并完善牌库状态与标熟移出逻辑。', ids: ['f-cross-review', 'f-select-today-due', 'f-deck-quota', 'f-deck-study-status', 'f-known-remove-opt'] },
+        { name: '提前复习', summary: '从基础提前复习逐步细化到“按牌组自选”与“选卡页单卡手动选择”，满足考前突击需求。', ids: ['f-early-review', 'f-early-by-deck', 'f-early-manual-pick'] },
+        { name: '暂停学习', summary: '先支持已学卡片暂停复习，再补齐未选卡片直接暂停，实现全状态灵活挂起。', ids: ['f-card-pause', 'f-unselected-pause'] },
+        { name: '重置学习与重学', summary: '持续打磨重置数据与牌组重新学习入口，降低多轮二刷门槛。', ids: ['f-reset-study-opt', 'f-relearn-entry'] },
+        { name: '记忆历史与算法曲线', summary: '把黑盒记忆过程逐步透明化：记忆历史 → 遗忘曲线 → 算法模块 → 难度曲线 + 成员数据。', ids: ['f-mem-history', 'f-forgetting-curve', 'f-mem-algo-mod', 'f-difficulty-curve', 'f-member-study-data'] },
+        { name: '历史回顾', summary: '以日历往期回顾为起点，持续补齐今日熟知、牌组筛选与回顾进度展示。', ids: ['f-history-review', 'f-today-review-known', 'f-review-filter', 'f-review-progress'] }
+      ],
+      '内容': [
+        { name: '公式与代码块语法', summary: '面向理工与编程人群密集突破：行内公式 → 整条/选择题公式 → 公式部分挖空 → 代码块。', ids: ['f-inline-formula', 'f-formula-cloze-choice', 'f-formula-partial', 'f-code-block'] },
+        { name: '挖空、富文本与题型', summary: '持续增强卡片表达力，补齐外链、判断题模板、无序列表缩进及挖空内文本样式。', ids: ['f-ext-link', 'f-tf-template', 'f-list-indent', 'f-cloze-style'] },
+        { name: '导入与导出相关', summary: '打通 TXT / PDF / Excel 多格式导出与文本批量导入专业定位，提升内容资产流动性。', ids: ['f-export-txt-pdf', 'f-batch-import-pro', 'f-export-excel'] },
+        { name: '删除回收站与历史', summary: '建立“卡片/牌组编辑历史 + 牌组/卡片回收站”双重防误改、防误删安全网。', ids: ['f-card-edit-history', 'f-deck-edit-history', 'f-deck-trash', 'f-card-trash'] },
+        { name: '恢复更新与二次编辑', summary: '打通“作者更新 → 差异预览 → 恢复/批量撤回二次编辑 → App 端查看详情”完整协同闭环。', ids: ['f-web-deck-update', 'f-restore-edit', 'f-card-report', 'f-view-restorable', 'f-deck-update-detail', 'f-batch-revert-edit', 'f-fav-deck-update-opt'] },
+        { name: '空间容量与字数', summary: '从 Web 端显示大小起步，逐步拉通双端牌组/卡片体积、字数显示与空间容量提示。', ids: ['f-deck-size-web', 'f-card-wordcount-web', 'f-deck-size-app', 'f-space-alert', 'f-card-size-all', 'f-space-page-opt'] },
+        { name: '权限、分组与协作', summary: '完善原创声明、协作者查看反馈/历史、收藏验证问题与牌组消息中心，支撑教培与团队制卡。', ids: ['f-perm-folder-opt', 'f-original-claim', 'f-deck-group-perf', 'f-collab-feedback-history', 'f-verify-question', 'f-deck-msg-center'] },
+        { name: '分享与作者主页', summary: '围绕牌组传播与创作者展示，落地口令/海报分享、社媒 Link、合集归类与主页搜牌组。', ids: ['f-share-code-poster', 'f-author-home-social', 'f-deck-collection', 'f-author-search', 'f-share-link-code-opt'] },
+        { name: '录音与图片制卡', summary: '补齐移动端直接录音、安卓拍照上传与图片元信息查看，拓宽多媒体制卡路径。', ids: ['f-img-meta', 'f-audio-record', 'f-camera-upload'] }
+      ],
+      '体验': [
+        { name: '手写板相关', summary: '历经 4 轮连续迭代：上线 → 回顾练习支持 → 按钮/高度/清空 → 双指滑动底层长卡片。', ids: ['f-handwriting-v1', 'f-handwriting-height', 'f-handwriting-clear', 'f-handwriting-scroll'] },
+        { name: '手柄外设', summary: '支持手柄与键盘外设盲操及键位提示，显著提升重度背诵效率。', ids: ['f-peripherals'] },
+        { name: '练习模式与批量操作', summary: '强化刷题与大批量维护效率：多选卡方式、过滤熟知及选卡/错题集批量管理。', ids: ['f-sync-practice-opt', 'f-practice-select', 'f-practice-filter-known', 'f-card-batch-ops'] },
+        { name: '签到与学习提醒', summary: '通过提前签到、微信提醒、墨墨签到头像与一键选卡，持续降低断签焦虑与加卡阻力。', ids: ['f-early-checkin', 'f-wechat-remind', 'f-checkin-avatar', 'f-checkin-quick-pick'] },
+        { name: '深色模式与字体', summary: '覆盖试卷字体、平板适配、第三方字体，并打通移动端自动跟随系统与网页端夜间模式。', ids: ['f-font-size-restore', 'f-exam-font', 'f-tablet-ui-opt', 'f-auto-dark', 'f-third-font', 'f-web-dark'] },
+        { name: '复习交互与手势', summary: '密集打磨高频微交互：右滑返回、长按标熟/复制/隐藏答案与导航栏、引用弹窗显隐答案与跳转原牌组。', ids: ['f-card-copy', 'f-bgm-play', 'f-edge-swipe-back', 'f-float-ball-size', 'f-longpress-known', 'f-review-prev-known', 'f-feedback-btn-custom', 'f-longpress-hide-ans', 'f-hide-navbar', 'f-jump-orig-deck', 'f-card-ref-toggle-ans'] },
+        { name: '制卡快捷键与导出体验', summary: '提升桌面制卡与打印体验：PDF 隐藏答案与水印、排版快捷键及移动端跨行文本编辑。', ids: ['f-edit-toolbar-audio', 'f-pdf-watermark', 'f-web-shortcuts', 'f-multiline-edit'] },
+        { name: '同步、性能与辅助', summary: '持续优化大牌组加载、切卡速度、云端同步提示、时长统计、倒计时与验证码登录。', ids: ['f-exam-countdown', 'f-study-time-opt', 'f-sms-login', 'f-large-deck-perf', 'f-switch-speed', 'f-cloud-sync-tip'] }
+      ],
+      '商业': [
+        { name: '专业版相关', summary: '上线全新专业版建立订阅底座，逐步延伸至 Web 端并叠加上限类差异化权益。', ids: ['f-pro-launch', 'f-web-pro', 'f-pro-char-limit'] },
+        { name: '商业模式与激励', summary: '推出“充电计划”打通创作者个人与专属牌组直接变现，并细化创作激励展示控制。', ids: ['f-charge-plan', 'f-creator-incentive-hide'] },
+        { name: '学习消耗、记忆币与支付', summary: '持续优化学习消耗配置、iOS 支付链路与 Web 端记忆币管理模块。', ids: ['f-study-cost-opt', 'f-pay-opt', 'f-memcoin-opt'] }
+      ],
+      '运营': [
+        { name: '运营活动相关', summary: '发版日志中主要体现为补签卡兑换与终身会员等福利活动升级。', ids: ['f-lifetime-welfare'] }
+      ],
+      'AI': [
+        { name: '开放 API', summary: '网页端上线开放 API，为外部脚本、笔记工具及 AI 自动化制卡打开生态接口。', ids: ['f-open-api'] }
+      ],
+      '其他': [
+        { name: '版本与底层能力', summary: '开启 4.0+ 周期，建立实验性功能灰度体系并持续夯实底层兼容性与稳定性。', ids: ['f-40-start', 'f-exp-features', 'f-core-infra'] }
+      ]
+    };
+
+    // =========================================================================
+    // 6. VIEW 1: Big Category Evolution Swimlanes (Strict 7 Categories)
+    // =========================================================================
+    function renderTracks(filtered) {
+      const el = document.getElementById('tracksList');
+
+      const buildNodes = (nodes, startIdx = 0) => nodes.map((f, idx) => {
+          const isNew = isNewFeature(f);
+          return `
+          <div class="track-step">
+            <div class="track-node ${isNew ? 'is-milestone' : ''}" data-fid="${f.id}">
+              <div>
+                <div class="track-node-month">
+                  <span><span class="track-step-num">${String(startIdx + idx + 1).padStart(2, '0')}</span>${f.month}</span>
+                  <span style="font-size:10px;opacity:0.85;">${isNew ? '新增' : '优化'}</span>
+                </div>
+                <div class="track-node-title">${f.title}</div>
+                <div class="track-node-sub">${f.sub}</div>
+              </div>
+              <div class="feat-foot" style="margin-top:6px;">
+                <span class="plat-tags">${f.platforms.map(p => `<span class="plat-tag">${p}</span>`).join('')}</span>
+              </div>
+            </div>
+            ${idx < nodes.length - 1 ? '<div class="track-arrow">→</div>' : ''}
+          </div>
+        `;
+        }).join('');
+
+      const html = CATEGORIES.map(cat => {
+        const catNodes = filtered
+          .filter(f => f.category === cat.id)
+          .sort((a, b) => a.month.localeCompare(b.month));
+
+        if (catNodes.length === 0) return '';
+
+        const topics = CATEGORY_TOPICS[cat.id] || [];
+        const usedIds = new Set();
+        const rows = [];
+
+        topics.forEach(tp => {
+          const idSet = new Set(tp.ids);
+          const tNodes = catNodes.filter(f => idSet.has(f.id));
+          if (tNodes.length === 0) return;
+          tNodes.forEach(n => usedIds.add(n.id));
+          rows.push(`
+            <div class="q-row">
+              <div class="q-row-label">
+                <span class="q-row-tag">${tp.name}</span>
+                <div class="q-row-range">${tNodes.length} 项</div>
+                ${tp.summary ? `<div class="q-row-summary">${tp.summary}</div>` : ''}
+              </div>
+              <div class="track-rail">${buildNodes(tNodes, 0)}</div>
+            </div>
+          `);
+        });
+
+        const rest = catNodes.filter(f => !usedIds.has(f.id));
+        if (rest.length > 0) {
+          rows.push(`
+            <div class="q-row">
+              <div class="q-row-label">
+                <span class="q-row-tag">其他</span>
+                <div class="q-row-range">${rest.length} 项</div>
+              </div>
+              <div class="track-rail">${buildNodes(rest, 0)}</div>
+            </div>
+          `);
+        }
+
+        return `
+          <div class="track-card" style="--cat-color:var(${cat.colorVar});--cat-bg:var(${cat.bgVar});">
+            <div class="track-head">
+              <div class="track-title-wrap">
+                <span class="track-badge" style="background:var(${cat.bgVar});color:var(${cat.colorVar})">${cat.id}</span>
+                <h3>${cat.id} · 专题演进（共 ${catNodes.length} 项）</h3>
+              </div>
+              <span class="track-summary">${cat.desc}</span>
+            </div>
+            <div class="q-rows">${rows.join('')}</div>
+          </div>
+        `;
+      }).join('');
+
+      el.innerHTML = html || `<div class="panel-card" style="text-align:center;color:var(--text-muted);padding:40px;">当前筛选条件下暂无匹配更新</div>`;
+
+      el.querySelectorAll('.track-node').forEach(node => {
+        node.onclick = () => openDrawer(node.dataset.fid);
+      });
+    }
+
+    // =========================================================================
+    // 7. Inline Heatmap Matrix (click cell to filter swimlanes below)
+    // =========================================================================
+    function renderAnalytics() {
+      const base = FEATURES.filter(f => {
+        if (state.selectedPlats.size > 0 && !f.platforms.some(p => state.selectedPlats.has(p))) return false;
+        if (state.onlyNew && !isNewFeature(f)) return false;
+        return true;
+      });
+
+      const maxCell = Math.max(1, ...CATEGORIES.flatMap(c =>
+        MONTHS.map(m => base.filter(f => f.category === c.id && f.month === m).length)
+      ));
+
+      let hm = `<table class="heatmap"><thead><tr><th></th>`;
+      MONTHS.forEach(m => hm += `<th>${m.slice(2)}</th>`);
+      hm += `<th>合计</th></tr></thead><tbody>`;
+
+      CATEGORIES.forEach(c => {
+        const rowTotal = base.filter(f => f.category === c.id).length;
+        hm += `<tr><th class="hm-row-label">${c.id}</th>`;
+        MONTHS.forEach(m => {
+          const n = base.filter(f => f.category === c.id && f.month === m).length;
+          const alpha = n === 0 ? 0.04 : (0.16 + 0.72 * (n / maxCell));
+          const textColor = n === 0 ? 'var(--text-muted)' : (alpha > 0.55 ? '#fff' : 'var(--text)');
+          const bg = n === 0
+            ? 'var(--surface-2)'
+            : `color-mix(in srgb, var(${c.colorVar}) ${Math.round(alpha * 100)}%, var(--surface))`;
+          const isSelected = state.selectedCats.size === 1 && state.selectedCats.has(c.id) && state.selectedMonth === m;
+          const ring = isSelected ? `outline:2px solid var(--text);outline-offset:1px;` : '';
+          hm += `<td class="hm-cell" data-cat="${c.id}" data-month="${m}" style="background:${bg};color:${textColor};${ring}" title="${c.id} · ${m}：${n} 项">${n || ''}</td>`;
+        });
+        hm += `<td style="text-align:center;font-weight:700;color:var(--text-secondary);padding-left:6px;">${rowTotal}</td></tr>`;
+      });
+      hm += `</tbody></table>`;
+      const hmWrap = document.getElementById('heatmapWrap');
+      hmWrap.innerHTML = hm;
+      hmWrap.querySelectorAll('.hm-cell').forEach(cell => {
+        cell.onclick = () => {
+          const cat = cell.dataset.cat;
+          const month = cell.dataset.month;
+          const already = state.selectedCats.size === 1 && state.selectedCats.has(cat) && state.selectedMonth === month;
+          if (already) {
+            state.selectedCats.clear();
+            state.selectedMonth = '';
+          } else {
+            state.selectedCats = new Set([cat]);
+            state.selectedMonth = month;
+          }
+          renderAll();
+        };
+      });
+    }
+
+    // =========================================================================
+    // 8. VIEW 4: Structured List
+    // =========================================================================
+    function renderList(filtered) {
+      document.getElementById('listCountHint').textContent = `当前共 ${filtered.length} 项关键更新`;
+      const grid = document.getElementById('listGrid');
+
+      if (state.listGroup === 'category') {
+        grid.innerHTML = CATEGORIES.map(c => {
+          const items = filtered.filter(f => f.category === c.id).sort((a, b) => b.month.localeCompare(a.month));
+          if (!items.length) return '';
+          return `
+            <div class="group-box">
+              <div class="group-box-head">
+                <h3><span class="cat-bar" style="background:var(${c.colorVar})"></span>${c.id}</h3>
+                <span class="th-count">${items.length} 项</span>
+              </div>
+              ${items.map(f => `
+                <div class="list-item" data-fid="${f.id}">
+                  <div class="list-item-top">
+                    <span class="list-item-title">${f.milestone ? '<span class="star-badge">★</span> ' : ''}${f.title}</span>
+                    <span class="month-tag">${f.month}</span>
+                  </div>
+                  <div class="list-item-sub">${f.sub}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }).join('') || `<div class="panel-card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:40px;">无匹配记录</div>`;
+      } else {
+        const revMonths = [...MONTHS].reverse();
+        grid.innerHTML = revMonths.map(m => {
+          const items = filtered.filter(f => f.month === m);
+          if (!items.length) return '';
+          return `
+            <div class="group-box">
+              <div class="group-box-head">
+                <h3>${m}</h3>
+                <span class="th-count">${items.length} 项</span>
+              </div>
+              ${items.map(f => {
+                const c = catMap[f.category];
+                return `
+                  <div class="list-item" data-fid="${f.id}">
+                    <div class="list-item-top">
+                      <span class="list-item-title">${f.milestone ? '<span class="star-badge">★</span> ' : ''}${f.title}</span>
+                      <span class="plat-tag" style="background:var(${c.bgVar});color:var(${c.colorVar})">${f.category}</span>
+                    </div>
+                    <div class="list-item-sub">${f.sub}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }).join('') || `<div class="panel-card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:40px;">无匹配记录</div>`;
+      }
+
+      grid.querySelectorAll('.list-item').forEach(el => {
+        el.onclick = () => openDrawer(el.dataset.fid);
+      });
+    }
+
+    // =========================================================================
+    // 9. Detail Drawer
+    // =========================================================================
+    function openDrawer(fid) {
+      const f = FEATURES.find(x => x.id === fid);
+      if (!f) return;
+      const c = catMap[f.category];
+      const topics = CATEGORY_TOPICS[f.category] || [];
+      const topic = topics.find(tp => tp.ids.includes(f.id));
+
+      document.getElementById('drawerBadges').innerHTML = `
+        <span class="track-badge" style="background:var(${c.bgVar});color:var(${c.colorVar})">${f.category}</span>
+        ${topic ? `<span class="track-badge" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border)">${topic.name}</span>` : ''}
+        <span class="track-badge" style="background:var(--surface-2);color:var(--text-secondary);border:1px solid var(--border)">${f.month}</span>
+        <span class="track-badge" style="background:var(--accent-soft);color:var(--accent);">${isNewFeature(f) ? '新增功能' : '优化 / 适配'}</span>
+      `;
+      document.getElementById('drawerTitle').textContent = f.title;
+      document.getElementById('drawerSub').textContent = f.sub;
+
+      let relatedHtml = '';
+      if (topic) {
+        const idSet = new Set(topic.ids);
+        const allSteps = FEATURES.filter(x => idSet.has(x.id))
+          .sort((a, b) => a.month.localeCompare(b.month));
+        const curIdx = allSteps.findIndex(x => x.id === f.id);
+        if (allSteps.length > 1) {
+          relatedHtml = `
+            <div style="--cat-color:var(${c.colorVar});--cat-bg:var(${c.bgVar});">
+              <div class="tl-head">
+                <div class="drawer-section-label" style="margin-bottom:0;">同专题演进轨迹 · ${topic.name}</div>
+                <span class="tl-progress">阶段 ${curIdx + 1} / ${allSteps.length}</span>
+              </div>
+              <div class="tl-list">
+                ${allSteps.map((p, idx) => {
+                  const status = idx < curIdx ? 'is-past' : (idx === curIdx ? 'is-current' : 'is-future');
+                  return `
+                    <div class="tl-item ${status}">
+                      <span class="tl-dot"></span>
+                      <div class="tl-card" ${idx !== curIdx ? `data-fid="${p.id}"` : ''}>
+                        <div class="tl-meta">
+                          <span>${String(idx + 1).padStart(2, '0')} · ${p.month}</span>
+                          ${idx === curIdx ? '<span class="tl-cur-pill">当前</span>' : `<span>${isNewFeature(p) ? '新增' : '优化'}</span>`}
+                        </div>
+                        <div class="tl-title">${p.title}</div>
+                        <div class="tl-sub">${p.sub}</div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById('drawerBody').innerHTML = `
+        <div>
+          <div class="drawer-section-label">核心价值与演进说明</div>
+          <div class="drawer-desc">${f.detail}</div>
+        </div>
+        <div>
+          <div class="drawer-section-label">覆盖端侧</div>
+          <div class="ver-list">${f.platforms.map(p => `<span class="ver-pill">${p}</span>`).join('')}</div>
+        </div>
+        <div>
+          <div class="drawer-section-label">对应日志版本</div>
+          <div class="ver-list">${f.versions.map(v => `<span class="ver-pill">${v}</span>`).join('')}</div>
+        </div>
+        ${relatedHtml}
+      `;
+
+      document.getElementById('drawerBody').querySelectorAll('.tl-card[data-fid]').forEach(el => {
+        el.onclick = () => openDrawer(el.dataset.fid);
+      });
+
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('drawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('drawer').classList.remove('open');
+    }
+
+    // =========================================================================
+    // 10. Copy Summary & Toast
+    // =========================================================================
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyMinimalSummary() {
+      const filtered = getFilteredFeatures();
+      const blocks = CATEGORIES.map(c => {
+        const items = filtered.filter(f => f.category === c.id);
+        if (!items.length) return '';
+        return items.map(f => `${c.id}：${f.title} ${f.sub}`).join('\n');
+      }).filter(Boolean).join('\n\n');
+
+      if (!blocks) {
+        showToast('当前筛选结果为空');
+        return;
+      }
+      navigator.clipboard.writeText(blocks).then(() => {
+        showToast(`已复制 ${filtered.length} 条极简清单到剪贴板`);
+      }).catch(() => {
+        showToast('复制失败，请检查浏览器剪贴板权限');
+      });
+    }
+
+    // =========================================================================
+    // 11. Orchestration & Events
+    // =========================================================================
+    function syncNavUI() {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === state.view);
+      });
+      document.querySelectorAll('.view-panel').forEach(p => {
+        p.classList.toggle('active', p.id === `view-${state.view}`);
+      });
+      document.querySelectorAll('#trackLayoutToggle button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.layout === state.trackLayout);
+      });
+    }
+
+    function renderAll() {
+      const filtered = getFilteredFeatures();
+      const hasFilter = state.selectedMonth !== '' || state.selectedCats.size > 0 || state.selectedPlats.size > 0 || state.onlyNew;
+      document.getElementById('btnResetFilters').style.display = hasFilter ? 'inline-flex' : 'none';
+      renderKPIs(filtered);
+      renderFilters();
+      renderAnalytics();
+      renderTracks(filtered);
+    }
+
+    // Event bindings
+    document.getElementById('btnResetFilters').onclick = () => {
+      state.selectedMonth = '';
+      state.selectedCats.clear();
+      state.selectedPlats.clear();
+      state.onlyNew = false;
+      document.getElementById('onlyNew').checked = false;
+      renderAll();
+    };
+
+    document.getElementById('btnToggleHeatmap').onclick = () => {
+      const wrap = document.getElementById('heatmapWrap');
+      const hidden = wrap.style.display === 'none';
+      wrap.style.display = hidden ? 'block' : 'none';
+      document.getElementById('btnToggleHeatmap').textContent = hidden ? '收起' : '展开';
+    };
+
+    document.getElementById('monthSelect').onchange = e => {
+      state.selectedMonth = e.target.value;
+      renderAll();
+    };
+
+    document.getElementById('onlyNew').onchange = e => {
+      state.onlyNew = e.target.checked;
+      renderAll();
+    };
+
+    document.getElementById('btnCopySummary').onclick = copyMinimalSummary;
+
+    document.getElementById('btnTheme').onclick = () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = state.theme;
+      document.getElementById('btnTheme').textContent = state.theme === 'light' ? '🌙 夜间' : '☀️ 日间';
+    };
+
+    document.getElementById('drawerClose').onclick = closeDrawer;
+    document.getElementById('drawerBackdrop').onclick = closeDrawer;
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    // Init
+    renderAll();
+  </script>
+</body>
+</html>
